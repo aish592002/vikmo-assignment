@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Products</h2>
+
+<div style="background:white;padding:20px;margin-bottom:20px">
+
+<h3>Add Product</h3>
+
+<input id="name" placeholder="Product Name">
+<input id="sku" placeholder="SKU">
+<input id="price" placeholder="Price">
+
+<button onclick="addProduct()">Add Product</button>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>SKU</th>
+<th>Price</th>
+</tr>
+</thead>
+
+<tbody id="productTable"></tbody>
+
+</table>
+
+<script>
+
+function loadProducts(){
+
+fetch("/api/products/")
+.then(res=>res.json())
+.then(data=>{
+
+let rows=""
+
+data.forEach(p=>{
+
+rows+=`
+<tr>
+<td>${p.id}</td>
+<td>${p.name}</td>
+<td>${p.sku}</td>
+<td>${p.price}</td>
+</tr>
+`
+
+})
+
+document.getElementById("productTable").innerHTML=rows
+
+})
+
+}
+
+loadProducts()
+
+function addProduct(){
+
+let name=document.getElementById("name").value
+let sku=document.getElementById("sku").value
+let price=document.getElementById("price").value
+
+fetch("/api/products/",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+name:name,
+sku:sku,
+price:price
+})
+
+}).then(()=>{
+
+loadProducts()
+
+})
+
+}
+
+</script>
+
+{% endblock %}

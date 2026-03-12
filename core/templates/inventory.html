@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Inventory Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Inventory Dashboard</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Product</th>
+<th>Quantity</th>
+</tr>
+</thead>
+
+<tbody id="inventoryTable">
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("/api/inventory/")
+.then(response => response.json())
+.then(data => {
+
+let rows = ""
+
+data.forEach(item => {
+
+rows += `
+<tr>
+<td>${item.id}</td>
+<td>${item.product_name}</td>
+<td>${item.quantity}</td>
+</tr>
+`
+
+})
+
+document.getElementById("inventoryTable").innerHTML = rows
+
+})
+
+</script>
+
+</body>
+</html>

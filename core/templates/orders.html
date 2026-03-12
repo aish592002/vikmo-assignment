@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Orders Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Orders</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>Order</th>
+<th>Dealer</th>
+<th>Status</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody id="ordersTable">
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("/api/orders/")
+.then(response => response.json())
+.then(data => {
+
+let rows = ""
+
+data.forEach(order => {
+
+rows += `
+<tr>
+<td>${order.order_number}</td>
+<td>${order.dealer}</td>
+<td>${order.status}</td>
+<td>${order.total_amount}</td>
+</tr>
+`
+
+})
+
+document.getElementById("ordersTable").innerHTML = rows
+
+})
+
+</script>
+
+</body>
+</html>

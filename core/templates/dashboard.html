@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Products</h3>
+<p id="productCount"></p>
+</div>
+
+<div class="card">
+<h3>Total Orders</h3>
+<p id="orderCount"></p>
+</div>
+
+<div class="card">
+<h3>Inventory Items</h3>
+<p id="inventoryCount"></p>
+</div>
+
+</div>
+
+<script>
+
+fetch("/api/products/")
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("productCount").innerHTML=data.length
+})
+
+fetch("/api/orders/")
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("orderCount").innerHTML=data.length
+})
+
+fetch("/api/inventory/")
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("inventoryCount").innerHTML=data.length
+})
+
+</script>
+{% endblock %}
